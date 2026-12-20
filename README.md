@@ -3,14 +3,19 @@
 Asl (Urdu: "original, true") is a Windows media player built around [mpv](https://mpv.io). It reads each file's facts,
 picks what to do with them, and tells you what it did.
 
-This repository starts with what we learned while building it:
+What is here:
 
 - [Findings](findings/README.md): two write-ups.
   - Crop measured before the first frame and remembered per file.
   - One gain per track, set from the whole track's true peak on the path that actually plays.
+- [Scripts](scripts/): the same two pieces as single-file scripts for a plain mpv install.
+  - [asl-crop.lua](scripts/README-asl-crop.md): crops black bars before the first frame and remembers the answer per file.
+  - [asl-gain.lua](scripts/README-asl-gain.md): sets one static gain per file so its true peak lands at -1 dBTP.
 
-Two small scripts that bring these two pieces to a plain mpv install will follow here once one known gap is fixed: a missed
-crop on a slow drive is not yet finished in the background. The full player comes later.
+  Each needs ffmpeg (crop) or mpv itself (gain), runs only inside mpv, starts nothing that outlives the player, changes no
+  system setting and writes only under mpv's own config folder. Remove a script and its state file to uninstall.
+
+The full player comes later.
 
 ## Tested on one PC
 
@@ -19,9 +24,8 @@ headphones). The results are measured, but not yet on other hardware. Reports fr
 
 ## Status and support
 
-These are findings, not a release. Nothing here is a download yet, and no support is promised; issues are read when time
-allows.
+These are findings and two small scripts, not the player. No support is promised; issues are read when time allows.
 
 ## Licence
 
-Text: [CC BY 4.0](LICENSE.md). Code, when it is added: GPL, as stated in its own files.
+Text: [CC BY 4.0](LICENSE.md). Scripts: GPL-2.0-or-later ([scripts/LICENSE](scripts/LICENSE)).
